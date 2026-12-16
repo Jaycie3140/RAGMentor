@@ -20,6 +20,16 @@ course/rag 增强实验管线（独立于网页，用于消融实验）
   查询重写：分解 / 富化 / 多样化 / 后退提问
 ```
 
+## [CMRC2018 数据下载](https://github.com/s1mple-less/RAGMentor/releases/tag/cmrc2018-v1.0)
+
+将所需压缩包直接解压到与 `RAGMentor` 同级的 `RAGAssets` 目录。完整复现请合并解压三个包。
+
+- [微调训练集](https://github.com/s1mple-less/RAGMentor/releases/download/cmrc2018-v1.0/CMRC2018-SFT.zip)（P4）含 9,086 条 Alpaca 样本，解压后位于 `RAGAssets/data/cmrc2018/eval/train_sft.jsonl`。
+- [评测集与清单](https://github.com/s1mple-less/RAGMentor/releases/download/cmrc2018-v1.0/CMRC2018-Eval.zip) 含验证集 1,023 题、公开 dev 测试集 3,219 题、抽样 50 题及 `manifest.json`。验证集为问答评测格式。
+- [知识库](https://github.com/s1mple-less/RAGMentor/releases/download/cmrc2018-v1.0/CMRC2018-Knowledge.zip) 含 148 篇抽样库与 3,251 篇全库。
+
+数据改编自 [CMRC2018 contributors](https://github.com/ymcui/cmrc2018)，沿用 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)。
+
 ## 快速开始（Windows / PowerShell）
 
 前置：Node ≥ 18、Python ≥ 3.8、Git；NVIDIA 显卡（Vulkan 可用）。
@@ -37,9 +47,10 @@ cd frontend;  yarn install --frozen-lockfile; cd ..
 node course\download_models.mjs
 python course\download_reranker.py
 
-# 3. 准备数据（CMRC2018，CC-BY-SA-4.0）
+# 3. 已解压上述三个数据包可跳到第 4 步。若从原始数据生成，请执行以下三行。
 git clone https://github.com/ymcui/cmrc2018.git ..\RAGAssets\sources\cmrc2018
-python course\prepare_cmrc.py
+git -C ..\RAGAssets\sources\cmrc2018 checkout --detach c0eb1b6ba219847457e6af3180da722bbeb656af
+python course\prepare_cmrc.py --raw-dir ..\RAGAssets\sources\cmrc2018\data --output-dir ..\RAGAssets\data\cmrc2018 --source-commit c0eb1b6ba219847457e6af3180da722bbeb656af
 
 # 4. 生成数据库与前端
 $env:DATABASE_URL="file:D:/Litter/Ai/RAGAssets/runtime/storage/anythingllm.db"
